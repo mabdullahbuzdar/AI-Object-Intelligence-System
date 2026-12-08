@@ -1,0 +1,46 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE settings
+.idea/
+.vscode/
+
+# Model weights
+*.pt
+*.onnx
+
+# Generated outputs
+output/detected_images/*
+output/detected_videos/*
+output/reports/*
+
+# Input media
+input/videos/*
+input/images/*
+
+# Keep folder structures
+!output/detected_images/.gitkeep
+!output/detected_videos/.gitkeep
+!output/reports/.gitkeep
+!input/videos/.gitkeep
+!input/images/.gitkeep
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Environment variables
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
