@@ -349,6 +349,15 @@ Further development and optimization are ongoing.
 
 ---
 
+## Project Demonstration
+
+### Object Detection Result
+
+The following image shows an example of the system's object detection output.
+
+![Object Detection Result](output/detected_images/result.jpg)
+
+
 ## License
 
 This project is available for educational and research purposes.

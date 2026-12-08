@@ -18,6 +18,9 @@ env/
 
 # Generated outputs
 output/detected_images/*
+!output/detected_images/.gitkeep
+!output/detected_images/result.jpg
+
 output/detected_videos/*
 output/reports/*
 
@@ -26,7 +29,6 @@ input/videos/*
 input/images/*
 
 # Keep folder structures
-!output/detected_images/.gitkeep
 !output/detected_videos/.gitkeep
 !output/reports/.gitkeep
 !input/videos/.gitkeep
