@@ -1,25 +1,31 @@
 # AI Object Intelligence & Vision System (AOIVS)
 
-An advanced Python-based computer vision system that detects, tracks, and analyzes objects in images and videos using YOLO, OpenCV, and AI-powered analytics.
+An advanced Python-based computer vision system designed to detect, track, monitor, and analyze objects in images and videos using YOLO, OpenCV, ByteTrack, and AI-powered analytics.
+
+---
 
 ## Overview
 
-AI Object Intelligence & Vision System (AOIVS) is designed to go beyond basic object detection. It combines object tracking, motion analysis, speed classification, behavioral analysis, interaction detection, zone monitoring, and anomaly detection into one integrated system.
+**AI Object Intelligence & Vision System (AOIVS)** goes beyond traditional object detection by combining multiple computer vision and video analytics capabilities into one integrated system.
 
-The project processes video footage and generates analytical reports to provide meaningful information about detected objects and their activities.
+It detects and tracks multiple objects, analyzes their movements and behaviors, monitors specific zones, identifies unusual activities, and generates analytical reports.
+
+The primary goal is to transform visual information into meaningful insights through intelligent object analysis.
+
+---
 
 ## Key Features
 
 ### 1. Object Detection
-- Real-time object detection using YOLO.
+- Object detection using YOLO.
 - Detection of multiple object classes.
-- Confidence-based filtering.
+- Confidence-based detection filtering.
 
 ### 2. Object Tracking
 - Multi-object tracking using ByteTrack.
 - Unique tracking IDs.
 - Object movement history.
-- Movement trails.
+- Movement trail visualization.
 
 ### 3. Motion Analysis
 - Movement direction detection.
@@ -27,7 +33,7 @@ The project processes video footage and generates analytical reports to provide 
 - Motion history analysis.
 
 ### 4. Speed Classification
-- Object movement speed estimation in pixels per second.
+- Object speed estimation in pixels per second.
 - Slow, medium, and fast movement classification.
 
 ### 5. Object Behavior Analysis
@@ -37,7 +43,8 @@ The project processes video footage and generates analytical reports to provide 
 
 ### 6. Object Interaction Analysis
 - Nearby object detection.
-- Approaching and moving-away event detection.
+- Approaching object detection.
+- Moving-away event detection.
 - Interaction analysis between tracked objects.
 
 ### 7. Zone Detection
@@ -49,6 +56,7 @@ The project processes video footage and generates analytical reports to provide 
 - Virtual line monitoring.
 - Left-to-right crossing detection.
 - Right-to-left crossing detection.
+- Directional crossing statistics.
 
 ### 9. Dwell-Time Analysis
 - Tracks how long objects remain in monitored areas.
@@ -56,26 +64,38 @@ The project processes video footage and generates analytical reports to provide 
 
 ### 10. Anomaly Detection
 - Restricted-zone violation detection.
-- Suspicious direction changes.
+- Suspicious direction change detection.
 - Unusual speed detection.
 
 ### 11. Advanced Video Analytics
 - Object statistics.
 - Direction statistics.
 - Zone observations.
-- Interaction events.
+- Interaction event summaries.
 - Anomaly summaries.
 - JSON report generation.
 
+### 12. Error Handling
+- Video file validation.
+- Image file validation.
+- Invalid file detection.
+- Exception handling and resource cleanup.
+
+---
+
 ## Technologies Used
 
-- Python
-- YOLO (Ultralytics)
-- OpenCV
-- NumPy
-- PyTorch
-- ByteTrack
-- Matplotlib
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| YOLO | Object detection |
+| OpenCV | Image and video processing |
+| ByteTrack | Multi-object tracking |
+| NumPy | Numerical operations |
+| PyTorch | Deep learning framework |
+| Matplotlib | Visualization and analysis |
+
+---
 
 ## Project Structure
 
@@ -116,28 +136,37 @@ AI-Object-Intelligence-System/
 │
 ├── input/
 │   ├── images/
+│   │   └── .gitkeep
 │   └── videos/
+│       └── .gitkeep
 │
 ├── output/
 │   ├── detected_images/
+│   │   └── .gitkeep
 │   ├── detected_videos/
+│   │   └── .gitkeep
 │   └── reports/
+│       └── .gitkeep
 │
 ├── models/
+│   └── .gitkeep
 │
 ├── main.py
 ├── tracking_test.py
+├── speed_test.py
 ├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
+
+---
 
 ## Installation
 
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/mabdullahbuzdar/AI-Object-Intelligence-System.git
 ```
 
 ### 2. Navigate to the Project
@@ -154,13 +183,13 @@ python -m venv .venv
 
 ### 4. Activate the Environment
 
-Windows:
+**Windows PowerShell:**
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-Linux:
+**Linux:**
 
 ```bash
 source .venv/bin/activate
@@ -169,28 +198,60 @@ source .venv/bin/activate
 ### 5. Install Dependencies
 
 ```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-## Input Video
+---
 
-Place your test video inside:
+## Model Setup
+
+The project uses a YOLO model for object detection.
+
+The model weights are not included in this repository.
+
+Place your compatible YOLO model inside the project root or the appropriate model directory.
+
+For example:
+
+```text
+AI-Object-Intelligence-System/
+└── yolo11n.pt
+```
+
+Ensure that the model path in the relevant Python module matches the location of your model.
+
+---
+
+## Input Data
+
+Place your test images inside:
+
+```text
+input/images/
+```
+
+Place your test videos inside:
 
 ```text
 input/videos/
 ```
 
-Update the video path in the relevant test script if necessary.
+Update the input paths in the relevant Python scripts when necessary.
 
-## Run the System
+**Note:** Sample videos and images are not included in this repository.
 
-Start the main application:
+---
+
+## Running the System
+
+### Run the Main Application
 
 ```bash
 python main.py
 ```
 
-Run the object tracking and analytics pipeline:
+### Run Object Tracking and Video Analytics
 
 ```bash
 python tracking_test.py
@@ -198,63 +259,106 @@ python tracking_test.py
 
 Press `Q` to stop video processing.
 
-## Run Tests
+---
 
-Execute automated module tests:
+## Testing
+
+### Run Automated Module Tests
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-Run the performance benchmark:
+The automated test suite checks the initialization of the main system modules.
+
+### Run Performance Benchmark
 
 ```bash
 python tests/performance_test.py
 ```
 
-## Performance
+This benchmark measures the processing speed of the object tracking pipeline.
 
-Initial CPU benchmark:
+---
+
+## Performance Results
+
+The following results were obtained during a 50-frame CPU benchmark:
 
 | Metric | Result |
 |---|---:|
 | Processed Frames | 50 |
 | Processing Time | 4.84 seconds |
-| Average FPS | 10.33 |
+| Average Processing FPS | 10.33 |
 | YOLO Image Size | 320 |
 | Processing Device | CPU |
 
-*Performance results depend on hardware, video resolution, and model configuration.*
+*Actual performance may vary depending on hardware specifications, video resolution, model configuration, and input data.*
 
-## Output Reports
+---
 
-The system generates analytical reports in:
+## Output and Reports
+
+The system stores generated outputs in the following directories:
 
 ```text
-output/reports/
+output/
+├── detected_images/
+├── detected_videos/
+└── reports/
 ```
 
-Advanced analytics are exported in JSON format:
+Advanced analytics reports are exported in JSON format.
+
+Example:
 
 ```text
 output/reports/advanced_analytics.json
 ```
 
+Reports may include:
+
+- Object statistics.
+- Movement directions.
+- Zone observations.
+- Line crossing statistics.
+- Interaction events.
+- Anomaly detection summaries.
+
+---
+
 ## Future Improvements
 
-- Improved detection accuracy.
+- Improved object detection accuracy.
 - GPU acceleration support.
-- More advanced behavioral analysis.
+- Advanced behavioral analysis.
 - Enhanced anomaly detection.
 - Improved processing performance.
-- Additional analytical capabilities.
+- Additional computer vision capabilities.
+- More comprehensive automated testing.
+
+---
 
 ## Project Status
 
-Core object detection, tracking, analytics, and testing modules have been implemented.
+**Development Status: Active**
 
-Further optimization and development are ongoing.
+The project currently includes object detection, multi-object tracking, motion analysis, behavioral analysis, zone monitoring, line crossing, dwell-time analysis, anomaly detection, advanced analytics, and automated module tests.
+
+Further development and optimization are ongoing.
+
+---
 
 ## License
 
 This project is available for educational and research purposes.
+
+---
+
+## Author
+
+**Muhammad Abdullah Buzdar**
+
+GitHub: https://github.com/mabdullahbuzdar
+
+Project Repository: https://github.com/mabdullahbuzdar/AI-Object-Intelligence-System
