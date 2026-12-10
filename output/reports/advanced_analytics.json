@@ -1,0 +1,167 @@
+{
+    "video_analytics": {
+        "total_frames": 119,
+        "total_unique_objects": 15,
+        "objects_by_category": {
+            "car": 664,
+            "truck": 59,
+            "bus": 3
+        },
+        "objects_by_color": {
+            "Unknown": 726
+        },
+        "movement_directions": {
+            "Moving Right": 122,
+            "Moving Down": 171,
+            "Moving Up": 9,
+            "Moving Left": 3
+        },
+        "zone_distribution": {
+            "Zone B": 495,
+            "Zone C": 147,
+            "Zone A": 84
+        },
+        "line_crossing": {
+            "left_to_right": 2,
+            "right_to_left": 0,
+            "total_crossings": 2
+        },
+        "anomaly_statistics": {
+            "Restricted Zone Violation": 10,
+            "Suspicious Direction Change": 104,
+            "Unusual Speed": 14
+        },
+        "interaction_statistics": {
+            "Approaching": 154,
+            "Moving Away": 772,
+            "Nearby": 24,
+            "Vehicle Following": 3
+        },
+        "dwell_time_analysis": {
+            "1": {
+                "object": "car",
+                "current_zone": "Zone B",
+                "total_visible_time": 0.5,
+                "current_zone_time": 0.5,
+                "stationary_time": 0.02,
+                "zone_dwell": {}
+            },
+            "2": {
+                "object": "car",
+                "current_zone": "Zone B",
+                "total_visible_time": 1.8,
+                "current_zone_time": 1.8,
+                "stationary_time": 0.0,
+                "zone_dwell": {}
+            },
+            "3": {
+                "object": "car",
+                "current_zone": "Zone C",
+                "total_visible_time": 2.36,
+                "current_zone_time": 2.36,
+                "stationary_time": 0.0,
+                "zone_dwell": {}
+            },
+            "4": {
+                "object": "car",
+                "current_zone": "Zone B",
+                "total_visible_time": 2.36,
+                "current_zone_time": 1.64,
+                "stationary_time": 0.12,
+                "zone_dwell": {
+                    "Zone A": 0.72
+                }
+            },
+            "5": {
+                "object": "car",
+                "current_zone": "Zone B",
+                "total_visible_time": 2.36,
+                "current_zone_time": 2.36,
+                "stationary_time": 0.0,
+                "zone_dwell": {}
+            },
+            "6": {
+                "object": "car",
+                "current_zone": "Zone C",
+                "total_visible_time": 2.36,
+                "current_zone_time": 0.48,
+                "stationary_time": 0.0,
+                "zone_dwell": {
+                    "Zone B": 1.88
+                }
+            },
+            "7": {
+                "object": "car",
+                "current_zone": "Zone B",
+                "total_visible_time": 0.36,
+                "current_zone_time": 0.36,
+                "stationary_time": 0.06,
+                "zone_dwell": {}
+            },
+            "10": {
+                "object": "car",
+                "current_zone": "Zone A",
+                "total_visible_time": 2.16,
+                "current_zone_time": 2.16,
+                "stationary_time": 0.24,
+                "zone_dwell": {}
+            },
+            "12": {
+                "object": "car",
+                "current_zone": "Zone B",
+                "total_visible_time": 1.86,
+                "current_zone_time": 1.86,
+                "stationary_time": 0.0,
+                "zone_dwell": {}
+            },
+            "14": {
+                "object": "truck",
+                "current_zone": "Zone B",
+                "total_visible_time": 0.02,
+                "current_zone_time": 0.02,
+                "stationary_time": 0.0,
+                "zone_dwell": {}
+            },
+            "15": {
+                "object": "truck",
+                "current_zone": "Zone B",
+                "total_visible_time": 0.02,
+                "current_zone_time": 0.02,
+                "stationary_time": 0.0,
+                "zone_dwell": {}
+            },
+            "16": {
+                "object": "truck",
+                "current_zone": "Zone B",
+                "total_visible_time": 0.02,
+                "current_zone_time": 0.02,
+                "stationary_time": 0.0,
+                "zone_dwell": {}
+            },
+            "17": {
+                "object": "car",
+                "current_zone": "Zone B",
+                "total_visible_time": 0.0,
+                "current_zone_time": 0.0,
+                "stationary_time": 0.0,
+                "zone_dwell": {}
+            },
+            "19": {
+                "object": "truck",
+                "current_zone": "Zone C",
+                "total_visible_time": 0.02,
+                "current_zone_time": 0.02,
+                "stationary_time": 0.0,
+                "zone_dwell": {}
+            },
+            "22": {
+                "object": "truck",
+                "current_zone": "Zone C",
+                "total_visible_time": 0.0,
+                "current_zone_time": 0.0,
+                "stationary_time": 0.0,
+                "zone_dwell": {}
+            }
+        }
+    }
+}

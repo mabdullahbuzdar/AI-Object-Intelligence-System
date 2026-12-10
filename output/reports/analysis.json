@@ -1,0 +1,19 @@
+{
+    "total_objects": 18,
+    "objects_by_category": {
+        "bus": 2,
+        "car": 14,
+        "person": 2
+    },
+    "objects_by_color": {
+        "Orange": 1,
+        "Blue": 13,
+        "Red": 4
+    },
+    "average_confidence": 68.93,
+    "object_percentages": {
+        "bus": 11.11,
+        "car": 77.78,
+        "person": 11.11
+    }
+}

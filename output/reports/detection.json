@@ -1,0 +1,254 @@
+[
+    {
+        "object": "bus",
+        "class_id": 5,
+        "confidence": 91.98,
+        "bounding_box": {
+            "x1": 33,
+            "y1": 149,
+            "x2": 211,
+            "y2": 301
+        },
+        "width": 178,
+        "height": 152,
+        "color": "Orange"
+    },
+    {
+        "object": "car",
+        "class_id": 2,
+        "confidence": 89.46,
+        "bounding_box": {
+            "x1": 441,
+            "y1": 227,
+            "x2": 503,
+            "y2": 281
+        },
+        "width": 62,
+        "height": 54,
+        "color": "Blue"
+    },
+    {
+        "object": "car",
+        "class_id": 2,
+        "confidence": 85.75,
+        "bounding_box": {
+            "x1": 361,
+            "y1": 197,
+            "x2": 407,
+            "y2": 237
+        },
+        "width": 46,
+        "height": 40,
+        "color": "Blue"
+    },
+    {
+        "object": "bus",
+        "class_id": 5,
+        "confidence": 84.68,
+        "bounding_box": {
+            "x1": 192,
+            "y1": 133,
+            "x2": 283,
+            "y2": 221
+        },
+        "width": 91,
+        "height": 88,
+        "color": "Red"
+    },
+    {
+        "object": "car",
+        "class_id": 2,
+        "confidence": 84.25,
+        "bounding_box": {
+            "x1": 324,
+            "y1": 238,
+            "x2": 391,
+            "y2": 298
+        },
+        "width": 67,
+        "height": 60,
+        "color": "Red"
+    },
+    {
+        "object": "person",
+        "class_id": 0,
+        "confidence": 77.12,
+        "bounding_box": {
+            "x1": 501,
+            "y1": 293,
+            "x2": 536,
+            "y2": 323
+        },
+        "width": 35,
+        "height": 30,
+        "color": "Blue"
+    },
+    {
+        "object": "car",
+        "class_id": 2,
+        "confidence": 75.63,
+        "bounding_box": {
+            "x1": 294,
+            "y1": 189,
+            "x2": 342,
+            "y2": 227
+        },
+        "width": 48,
+        "height": 38,
+        "color": "Blue"
+    },
+    {
+        "object": "car",
+        "class_id": 2,
+        "confidence": 75.42,
+        "bounding_box": {
+            "x1": 449,
+            "y1": 139,
+            "x2": 480,
+            "y2": 169
+        },
+        "width": 31,
+        "height": 30,
+        "color": "Blue"
+    },
+    {
+        "object": "car",
+        "class_id": 2,
+        "confidence": 69.16,
+        "bounding_box": {
+            "x1": 405,
+            "y1": 128,
+            "x2": 431,
+            "y2": 151
+        },
+        "width": 26,
+        "height": 23,
+        "color": "Blue"
+    },
+    {
+        "object": "car",
+        "class_id": 2,
+        "confidence": 68.26,
+        "bounding_box": {
+            "x1": 328,
+            "y1": 155,
+            "x2": 366,
+            "y2": 186
+        },
+        "width": 38,
+        "height": 31,
+        "color": "Red"
+    },
+    {
+        "object": "car",
+        "class_id": 2,
+        "confidence": 64.93,
+        "bounding_box": {
+            "x1": 157,
+            "y1": 306,
+            "x2": 234,
+            "y2": 323
+        },
+        "width": 77,
+        "height": 17,
+        "color": "Blue"
+    },
+    {
+        "object": "car",
+        "class_id": 2,
+        "confidence": 63.16,
+        "bounding_box": {
+            "x1": 445,
+            "y1": 175,
+            "x2": 485,
+            "y2": 206
+        },
+        "width": 40,
+        "height": 31,
+        "color": "Blue"
+    },
+    {
+        "object": "car",
+        "class_id": 2,
+        "confidence": 61.27,
+        "bounding_box": {
+            "x1": 379,
+            "y1": 179,
+            "x2": 419,
+            "y2": 215
+        },
+        "width": 40,
+        "height": 36,
+        "color": "Blue"
+    },
+    {
+        "object": "car",
+        "class_id": 2,
+        "confidence": 56.05,
+        "bounding_box": {
+            "x1": 435,
+            "y1": 105,
+            "x2": 458,
+            "y2": 127
+        },
+        "width": 23,
+        "height": 22,
+        "color": "Blue"
+    },
+    {
+        "object": "car",
+        "class_id": 2,
+        "confidence": 54.01,
+        "bounding_box": {
+            "x1": 395,
+            "y1": 109,
+            "x2": 416,
+            "y2": 130
+        },
+        "width": 21,
+        "height": 21,
+        "color": "Blue"
+    },
+    {
+        "object": "car",
+        "class_id": 2,
+        "confidence": 51.59,
+        "bounding_box": {
+            "x1": 473,
+            "y1": 94,
+            "x2": 489,
+            "y2": 104
+        },
+        "width": 16,
+        "height": 10,
+        "color": "Blue"
+    },
+    {
+        "object": "car",
+        "class_id": 2,
+        "confidence": 46.01,
+        "bounding_box": {
+            "x1": 358,
+            "y1": 130,
+            "x2": 386,
+            "y2": 155
+        },
+        "width": 28,
+        "height": 25,
+        "color": "Blue"
+    },
+    {
+        "object": "person",
+        "class_id": 0,
+        "confidence": 41.93,
+        "bounding_box": {
+            "x1": 473,
+            "y1": 197,
+            "x2": 498,
+            "y2": 235
+        },
+        "width": 25,
+        "height": 38,
+        "color": "Red"
+    }
+]
