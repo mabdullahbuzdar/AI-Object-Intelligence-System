@@ -80,6 +80,7 @@ AOIVS contains multiple computer vision and video analytics modules.
 Uses YOLO-based object detection to identify objects in visual input.
 
 Capabilities:
+
 - Detect multiple objects in a frame.
 - Identify object classes.
 - Generate detection bounding boxes.
@@ -91,6 +92,7 @@ Capabilities:
 Tracks detected objects across consecutive video frames using ByteTrack.
 
 Capabilities:
+
 - Assign unique tracking IDs.
 - Maintain object identities across frames.
 - Store object movement history.
@@ -102,6 +104,7 @@ Capabilities:
 Analyzes the dominant color of detected objects.
 
 Capabilities:
+
 - Extract object regions.
 - Analyze color information.
 - Identify dominant colors.
@@ -112,6 +115,7 @@ Capabilities:
 Provides information about detected objects.
 
 Capabilities:
+
 - Count detected objects.
 - Maintain object statistics.
 - Organize detections by object class.
@@ -122,6 +126,7 @@ Capabilities:
 Analyzes object movement between video frames.
 
 Capabilities:
+
 - Identify moving and stationary objects.
 - Analyze object position changes.
 - Maintain motion history.
@@ -133,6 +138,7 @@ Capabilities:
 Estimates object movement speed using tracking information and time-based position changes.
 
 Capabilities:
+
 - Calculate approximate pixel-based speed.
 - Classify movement speed.
 - Identify slow and fast movement.
@@ -145,6 +151,7 @@ Capabilities:
 Analyzes object movement to identify basic behavior patterns.
 
 Capabilities:
+
 - Identify stationary behavior.
 - Identify moving behavior.
 - Analyze movement trends.
@@ -155,26 +162,37 @@ Capabilities:
 Examines spatial relationships between tracked objects.
 
 Capabilities:
+
 - Monitor distances between objects.
 - Identify proximity-based interactions.
 - Detect approaching and moving-away events.
 - Generate interaction information.
+- Identify objects moving together.
+- Detect vehicle-following patterns.
 
 ### 2.9 Zone Detection
 
 Allows object monitoring within predefined regions.
 
 Capabilities:
+
 - Define monitoring zones.
 - Identify objects inside zones.
 - Associate tracked objects with zones.
 - Monitor zone occupancy.
+
+The current implementation includes three monitoring zones:
+
+- Zone A
+- Zone B
+- Zone C
 
 ### 2.10 Line Crossing Detection
 
 Detects when tracked objects cross a predefined virtual line.
 
 Capabilities:
+
 - Monitor object positions relative to a line.
 - Detect line-crossing events.
 - Determine crossing direction.
@@ -185,6 +203,7 @@ Capabilities:
 Measures how long tracked objects remain within a monitored area.
 
 Capabilities:
+
 - Track object presence.
 - Calculate time spent in a zone.
 - Maintain dwell-time information.
@@ -195,20 +214,27 @@ Capabilities:
 Analyzes object movement information to identify unusual patterns.
 
 Capabilities:
+
 - Monitor abnormal movement patterns.
 - Identify unusual speed or behavior conditions.
 - Generate anomaly information.
 - Support rule-based movement analysis.
+- Detect restricted-zone violations.
+- Identify suspicious direction changes.
 
 ### 2.13 Advanced Video Analytics
 
 Combines information from different analysis modules.
 
 Capabilities:
+
 - Collect object analytics.
 - Aggregate movement information.
 - Summarize tracking and behavior data.
 - Generate structured JSON reports.
+- Summarize object categories and colors.
+- Analyze movement directions and zone distribution.
+- Collect interaction and anomaly statistics.
 
 ### 2.14 Object Description and Visual Question Answering Modules
 
@@ -220,6 +246,58 @@ The project also includes separate AI modules:
 These modules provide a foundation for extending the system with AI-based object descriptions and visual question answering.
 
 Their availability in the repository does not imply that a complete vision-language model pipeline is configured.
+
+### 2.15 Road Speed Calibration
+
+AOIVS also includes a road speed calibration module designed to support more advanced road-scene measurements.
+
+Main component:
+
+- `features/road_speed_calibration.py`
+
+Capabilities and development work:
+
+- Load road calibration points from a JSON configuration file.
+- Work with image dimensions and scene reference points.
+- Use assumed real-world road measurements as calibration references.
+- Support road-scene geometry analysis.
+- Provide a foundation for improving real-world vehicle speed estimation.
+
+Calibration data is stored in:
+
+`output/calibration/road_points.json`
+
+**Important:** Calibration configuration and reference points do not automatically guarantee accurate real-world speed measurements. Actual accuracy requires properly measured scene dimensions, suitable camera geometry, and validation against real-world measurements.
+
+### 2.16 Interactive Visual Question Answering
+
+The project includes a Visual Question Answering module that provides a foundation for interacting with visual information.
+
+The tracking workflow also includes an interactive question-answering session.
+
+This functionality is intended to extend AOIVS beyond traditional object detection by supporting questions about visual content.
+
+A fully integrated vision-language model is not claimed as a completed feature.
+
+### 2.17 Professional Demo Video
+
+AOIVS includes a professional demonstration video generated using the project's existing tracking and analytics workflow.
+
+The demonstration contains:
+
+- Introductory title screen.
+- Project identification.
+- Actual annotated video frames.
+- Object detection and tracking visualization.
+- Tracking IDs and object information.
+- Video processing demonstration.
+- Closing screen.
+
+Demo output:
+
+`output/demo/AOIVS_Professional_Demo.mp4`
+
+The demonstration is generated from the project's video-processing workflow rather than being a separately simulated detection result.
 
 ---
 
@@ -272,8 +350,8 @@ AOIVS follows a modular architecture in which different components perform speci
         +----------+----------+
         |          |          |
         v          v          v
-      Motion     Color      Counting
-     Analysis  Detection   Statistics
+      Motion     Color     Counting
+     Analysis  Detection  Statistics
         |          |          |
         +----------+----------+
                    |
@@ -283,19 +361,19 @@ AOIVS follows a modular architecture in which different components perform speci
         +----------+----------+
         |          |          |
         v          v          v
-      Speed    Interaction   Zone
+      Speed   Interaction    Zone
    Classification Analysis  Detection
         |          |          |
         +----------+----------+
                    |
                    v
-        ADVANCED VIDEO ANALYTICS
+       ADVANCED VIDEO ANALYTICS
                    |
         +----------+----------+
         |          |          |
         v          v          v
-    Line       Dwell-Time  Anomaly
-  Crossing     Analysis  Detection
+      Line     Dwell-Time   Anomaly
+    Crossing    Analysis   Detection
         |          |          |
         +----------+----------+
                    |
@@ -303,7 +381,7 @@ AOIVS follows a modular architecture in which different components perform speci
           ANALYTICS RESULTS
                    |
                    v
-           JSON REPORTS
+             JSON REPORTS
 ```
 
 ### Main Components
@@ -327,6 +405,14 @@ Contains supporting functionality for video processing, image processing, error 
 **Tests (`tests/`)**
 
 Contains unit tests and performance testing scripts.
+
+**Calibration (`output/calibration/`)**
+
+Stores road-scene calibration configuration and reference points.
+
+**Demo (`output/demo/`)**
+
+Stores the generated professional demonstration video.
 
 ---
 
@@ -353,6 +439,7 @@ AI-Object-Intelligence-System/
 │   ├── object_behavior.py
 │   ├── object_counting.py
 │   ├── object_interaction.py
+│   ├── road_speed_calibration.py
 │   ├── speed_classifier.py
 │   └── zone_detection.py
 │
@@ -366,6 +453,13 @@ AI-Object-Intelligence-System/
 ├── models/
 │
 ├── output/
+│   ├── calibration/
+│   │   └── road_points.json
+│   │
+│   ├── demo/
+│   │   ├── create_aoivs_demo.py
+│   │   └── AOIVS_Professional_Demo.mp4
+│   │
 │   ├── detected_images/
 │   │   └── result.jpg
 │   │
@@ -395,6 +489,8 @@ AI-Object-Intelligence-System/
 └── README.md
 ```
 
+**Note:** The structure above represents the main project directories and files. Additional test files, generated reports, and supporting files may also exist in the repository.
+
 ---
 
 ## 6. How the System Works
@@ -410,6 +506,7 @@ The system receives an image or video file from the input directories.
 YOLO processes the visual data and identifies objects.
 
 Each detection contains information such as:
+
 - Object class
 - Confidence score
 - Bounding box coordinates
@@ -425,6 +522,7 @@ This allows the system to follow individual objects throughout a video.
 Tracked object information is passed to different analysis modules.
 
 These modules analyze:
+
 - Color
 - Movement
 - Speed
@@ -443,6 +541,10 @@ The system combines relevant information to produce useful video analytics.
 ### Step 6: Result Export
 
 Analysis results can be exported as structured JSON reports.
+
+### Step 7: Calibration Support
+
+Road calibration data can be loaded to support scene-based measurements and future improvements to real-world speed estimation.
 
 ---
 
@@ -562,6 +664,28 @@ python tests/performance_test.py
 python -m unittest discover -s tests -v
 ```
 
+### Run the Professional Demo Generator
+
+If the demo generation script is available in the project root:
+
+```bash
+python create_aoivs_demo.py
+```
+
+The generated demonstration video is saved in:
+
+```text
+output/demo/AOIVS_Professional_Demo.mp4
+```
+
+### Play the Generated Demo Video
+
+On Windows PowerShell:
+
+```powershell
+Start-Process ".\output\demo\AOIVS_Professional_Demo.mp4"
+```
+
 ---
 
 ## 9. Input and Output
@@ -599,6 +723,22 @@ output/reports/
 
 Stores structured analytics and detection reports.
 
+**Calibration Data**
+
+```text
+output/calibration/
+```
+
+Stores road calibration configuration and reference points.
+
+**Demo Videos**
+
+```text
+output/demo/
+```
+
+Stores the professional demonstration video and its generation script.
+
 ### Example Report Files
 
 ```text
@@ -614,6 +754,16 @@ JSON reports make it easier to inspect, reuse, and process analytics information
 The following image shows an example object detection result produced by the project.
 
 ![Object Detection Result](output/detected_images/result.jpg)
+
+### Professional Video Demonstration
+
+AOIVS also provides a generated video demonstration showing the actual tracking and analytics workflow.
+
+**Demo file:**
+
+`output/demo/AOIVS_Professional_Demo.mp4`
+
+The demonstration is generated from the configured input video and includes annotated processing frames.
 
 ---
 
@@ -635,11 +785,27 @@ A recorded CPU benchmark produced the following result:
 
 **Important:** These figures represent one recorded test run, not a guaranteed performance result. Actual FPS depends on hardware, video resolution, model configuration, and system load.
 
+### Full Video Processing Demonstration
+
+A full video-processing run was also completed using the configured input video.
+
+| Metric | Result |
+|---|---:|
+| Total Processed Frames | 3,000 |
+| Input Video FPS | 50 |
+| Video Resolution | 1920 × 1080 |
+| Unique Tracked Objects | 97 |
+| Processing Device | CPU |
+| Generated Demo | AOIVS_Professional_Demo.mp4 |
+| Demo File Size | Approximately 123.1 MB |
+
+These values represent a recorded development run and may vary with different hardware and configurations.
+
 ---
 
 ## 11. Unit Testing
 
-AOIVS includes a unit testing suite for checking the initialization of its main modules.
+AOIVS includes a unit testing suite for checking the initialization and behavior of its main modules.
 
 Run:
 
@@ -647,7 +813,18 @@ Run:
 python -m unittest discover -s tests -v
 ```
 
-The recorded test suite contains 11 module tests, all of which passed in the development environment.
+The previously recorded test suite contained 11 module tests, all of which passed in the development environment.
+
+In a later development run, the expanded test suite also completed successfully, with 14 tests passing.
+
+Test coverage includes checks related to:
+
+- Anomaly detection.
+- Advanced analytics initialization.
+- Object behavior analysis.
+- Direction change confirmation.
+- Motion direction detection.
+- Module initialization and related functionality.
 
 ### Code Compilation Check
 
@@ -672,6 +849,8 @@ The current project has some limitations:
 - Zone and line configurations may require adjustment for different camera views.
 - Advanced analytics depend on the information produced by the underlying tracking and feature modules.
 - Object description and visual question answering modules may require additional model integration before they can provide complete AI-based functionality.
+- Road speed calibration requires suitable reference measurements and validation before real-world speed results can be considered reliable.
+- Analytics results depend on detection and tracking quality, so incorrect detections can affect downstream statistics.
 
 ---
 
@@ -688,6 +867,8 @@ Possible future development areas include:
 - Better performance optimization.
 - Additional automated integration tests.
 - Support for live camera streams.
+- Improved road-scene calibration and measurement accuracy.
+- More advanced interactive visual question answering.
 
 These are potential development directions, not claims about currently completed functionality.
 
