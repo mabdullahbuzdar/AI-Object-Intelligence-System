@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 
 from core.tracker import ObjectTracker
+
+from features.color_detection import ColorDetector
 from features.motion_detection import MotionAnalyzer
 from features.speed_classifier import SpeedClassifier
 from features.object_behavior import ObjectBehaviorAnalyzer
@@ -16,6 +18,10 @@ from features.anomaly_detection import AnomalyDetector
 
 from utils.advanced_analytics import AdvancedAnalytics
 from utils.error_handler import ErrorHandler
+
+# Phase 16: AI Object Intelligence
+from ai.object_description import ObjectDescriptionGenerator
+from ai.visual_question_answering import VisualQuestionAnswering
 
 
 def draw_motion_trails(frame, motion_history):
@@ -281,10 +287,26 @@ def main():
 
     print(f"[INFO] Video FPS: {fps}")
 
+    # Shared state
+    latest_objects = []
+    described_ids = set()
+    total_unique_ids = set()
+
+    crossing_summary = {
+        "left_to_right": 0,
+        "right_to_left": 0,
+        "total_crossings": 0
+    }
+
+    anomaly_counts = {}
+
     try:
 
         # Initialize modules
         tracker = ObjectTracker()
+
+        # Phase 16: Color Detection
+        color_detector = ColorDetector()
 
         motion_analyzer = MotionAnalyzer()
 
@@ -322,15 +344,9 @@ def main():
         # Phase 14: Advanced Analytics
         advanced_analytics = AdvancedAnalytics()
 
-        total_unique_ids = set()
-
-        crossing_summary = {
-            "left_to_right": 0,
-            "right_to_left": 0,
-            "total_crossings": 0
-        }
-
-        anomaly_counts = {}
+        # Phase 16: AI Object Intelligence
+        description_generator = ObjectDescriptionGenerator()
+        vqa_engine = VisualQuestionAnswering()
 
         print("[INFO] Starting object intelligence analysis...\n")
 
@@ -344,6 +360,17 @@ def main():
 
             # Step 1: Object Tracking
             tracked_objects = tracker.track(frame)
+
+            # Step 1A: Object Color Detection
+            for item in tracked_objects:
+
+                color = color_detector.detect_color(
+                    frame,
+                    item["bounding_box"]
+                )
+
+                item["color"] = color
+                item["dominant_color"] = color
 
             # Step 2: Motion Analysis
             analyzed_objects = motion_analyzer.analyze_motion(
@@ -371,6 +398,35 @@ def main():
                 analyzed_objects,
                 frame.shape
             )
+
+            # Step 6A: Add zone information
+            for item in analyzed_objects:
+
+                item["zone"] = object_zones.get(
+                    item["id"],
+                    "Unknown"
+                )
+
+            # Keep latest frame objects for VQA
+            latest_objects = [
+                dict(item) for item in analyzed_objects
+            ]
+
+            # Generate descriptions for newly observed tracks
+            for item in analyzed_objects:
+
+                track_id = item["id"]
+
+                if track_id not in described_ids:
+
+                    description = description_generator.describe_object(
+                        item
+                    )
+
+                    print("\n[AI OBJECT DESCRIPTION]")
+                    print(description)
+
+                    described_ids.add(track_id)
 
             # Step 7: Line Crossing Analysis
             crossing_events, crossing_summary, line_x = line_analyzer.analyze(
@@ -418,6 +474,7 @@ def main():
                 print(
                     f'ID: {item["id"]} | '
                     f'Object: {item["object"]} | '
+                    f'Color: {item.get("color", "Unknown")} | '
                     f'Direction: {item["direction"]} | '
                     f'Speed: {item["speed"]:.2f} px/s | '
                     f'Status: {item["motion_status"]} | '
@@ -456,11 +513,15 @@ def main():
                 motion_analyzer.motion_history
             )
 
-            # Step 13: Display motion and behavior
+            # Step 13: Display motion, behavior and color
             for item in analyzed_objects:
 
                 x = int(item["position"]["x"])
                 y = int(item["position"]["y"])
+
+                color_label = (
+                    f'Color: {item.get("color", "Unknown")}'
+                )
 
                 motion_label = (
                     f'{item["direction"]} | '
@@ -469,6 +530,16 @@ def main():
 
                 behavior_label = (
                     f'Behavior: {item["behavior"]}'
+                )
+
+                cv2.putText(
+                    output,
+                    color_label,
+                    (x - 60, y + 15),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.5,
+                    (255, 255, 255),
+                    2
                 )
 
                 cv2.putText(
@@ -506,7 +577,10 @@ def main():
                 )
 
                 obj1 = next(
-                    (obj for obj in analyzed_objects if obj["id"] == id1),
+                    (
+                        obj for obj in analyzed_objects
+                        if obj["id"] == id1
+                    ),
                     None
                 )
 
@@ -560,6 +634,7 @@ def main():
             )
 
             if cv2.waitKey(1) & 0xFF == ord("q"):
+
                 print("[INFO] Processing stopped by user.")
                 break
 
@@ -569,7 +644,9 @@ def main():
 
     except Exception as error:
 
-        print(f"\n[ERROR] Unexpected processing error: {error}")
+        print(
+            f"\n[ERROR] Unexpected processing error: {error}"
+        )
 
     finally:
 
@@ -579,40 +656,96 @@ def main():
 
         print("[INFO] Video resources released.")
 
+    # Phase 16: Interactive Visual Question Answering
+    if "vqa_engine" in locals():
+
+        print("\n===================================")
+        print(" AOIVS - VISUAL QUESTION ANSWERING")
+        print("===================================")
+
+        print(
+            "Ask questions about objects in the last processed frame."
+        )
+
+        print("Type 'exit' to finish.\n")
+
+        while True:
+
+            try:
+                question = input("Ask AOIVS: ").strip()
+
+            except (EOFError, KeyboardInterrupt):
+
+                print("\n[INFO] VQA session ended.")
+                break
+
+            if question.lower() in ["exit", "quit"]:
+
+                print("[INFO] VQA session ended.")
+                break
+
+            answer = vqa_engine.answer_question(
+                question,
+                latest_objects
+            )
+
+            print("\n[AOIVS ANSWER]")
+            print(answer)
+
     # Tracking summary
     print("\n========== TRACKING SUMMARY ==========")
 
-    print("Total Unique Objects:", len(total_unique_ids))
+    print(
+        "Total Unique Objects:",
+        len(total_unique_ids)
+    )
 
     print("\n========== LINE CROSSING SUMMARY ==========")
 
-    print("Left to Right:", crossing_summary["left_to_right"])
-    print("Right to Left:", crossing_summary["right_to_left"])
-    print("Total Crossings:", crossing_summary["total_crossings"])
+    print(
+        "Left to Right:",
+        crossing_summary["left_to_right"]
+    )
+
+    print(
+        "Right to Left:",
+        crossing_summary["right_to_left"]
+    )
+
+    print(
+        "Total Crossings:",
+        crossing_summary["total_crossings"]
+    )
 
     # Dwell Time Report
     print("\n========== DWELL TIME REPORT ==========")
 
     try:
 
-        dwell_report = dwell_analyzer.generate_report(fps)
+        if "dwell_analyzer" in locals():
 
-        for track_id, data in dwell_report.items():
+            dwell_report = dwell_analyzer.generate_report(fps)
 
-            print(
-                f'ID: {track_id} | '
-                f'Object: {data["object"]} | '
-                f'Total Visible Time: '
-                f'{data["total_visible_time"]:.2f}s'
-            )
+            for track_id, data in dwell_report.items():
 
-            for zone, seconds in data["zone_dwell"].items():
+                print(
+                    f'ID: {track_id} | '
+                    f'Object: {data["object"]} | '
+                    f'Total Visible Time: '
+                    f'{data["total_visible_time"]:.2f}s'
+                )
 
-                print(f'    {zone}: {seconds:.2f} seconds')
+                for zone, seconds in data["zone_dwell"].items():
+
+                    print(
+                        f'    {zone}: {seconds:.2f} seconds'
+                    )
 
     except Exception as error:
 
-        print(f"[WARNING] Unable to generate dwell report: {error}")
+        print(
+            f"[WARNING] Unable to generate dwell report: {error}"
+        )
 
     # Anomaly Summary
     print("\n========== ANOMALY DETECTION SUMMARY ==========")
@@ -620,9 +753,11 @@ def main():
     if anomaly_counts:
 
         for anomaly_type, count in anomaly_counts.items():
+
             print(f"{anomaly_type}: {count}")
 
     else:
+
         print("No anomalies detected.")
 
     # Phase 14: Generate Advanced Analytics Report
@@ -630,28 +765,45 @@ def main():
 
     try:
 
-        analytics_report = advanced_analytics.print_report()
+        if "advanced_analytics" not in locals():
 
-        report_folder = Path("output/reports")
-        report_folder.mkdir(parents=True, exist_ok=True)
-
-        report_path = report_folder / "advanced_analytics.json"
-
-        with open(report_path, "w", encoding="utf-8") as file:
-
-            json.dump(
-                analytics_report,
-                file,
-                indent=4
+            print(
+                "[WARNING] Advanced analytics was not initialized."
             )
 
-        print(
-            f"\n[SUCCESS] Advanced analytics report saved: {report_path}"
-        )
+        else:
+
+            analytics_report = advanced_analytics.print_report()
+
+            report_folder = Path("output/reports")
+            report_folder.mkdir(parents=True, exist_ok=True)
+
+            report_path = (
+                report_folder / "advanced_analytics.json"
+            )
+
+            with open(
+                report_path,
+                "w",
+                encoding="utf-8"
+            ) as file:
+
+                json.dump(
+                    analytics_report,
+                    file,
+                    indent=4
+                )
+
+            print(
+                f"\n[SUCCESS] Advanced analytics report saved: "
+                f"{report_path}"
+            )
 
     except Exception as error:
 
-        print(f"[ERROR] Unable to save analytics report: {error}")
+        print(
+            f"[ERROR] Unable to save analytics report: {error}"
+        )
 
     print("\n[INFO] Motion analysis completed.")
     print("[INFO] Speed classification completed.")
@@ -661,6 +813,7 @@ def main():
     print("[INFO] Line crossing analysis completed.")
     print("[INFO] Dwell time analysis completed.")
     print("[INFO] Anomaly detection completed.")
+    print("[INFO] Color detection completed.")
     print("[INFO] Advanced analytics completed.")
 
 

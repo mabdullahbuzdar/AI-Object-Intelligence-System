@@ -1,0 +1,25 @@
+{
+    "video": "input/videos/video1.mp4.mp4",
+    "frame_second": 5,
+    "fps": 50.0,
+    "image_width": 1920,
+    "image_height": 1080,
+    "assumed_lane_width_meters": 3.5,
+    "calibration_type": "curved_road_multi_point",
+    "selected_points": [
+        [320, 374],
+        [868, 361],
+        [518, 556],
+        [1164, 443],
+        [720, 942],
+        [1905, 833]
+    ],
+    "point_labels": [
+        "Far - Left Boundary",
+        "Far - Right Boundary",
+        "Middle - Left Boundary",
+        "Middle - Right Boundary",
+        "Near - Left Boundary",
+        "Near - Right Boundary"
+    ]
+}

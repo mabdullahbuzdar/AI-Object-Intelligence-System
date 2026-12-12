@@ -5,23 +5,54 @@ class AnomalyDetector:
         fps=30,
         max_speed=350,
         long_stop_duration=10,
-        expected_direction=None
+        expected_direction=None,
+        direction_confirmation_frames=5,
+        direction_alert_cooldown=15
     ):
 
         self.fps = fps if fps > 0 else 30
+
         self.max_speed = max_speed
         self.long_stop_duration = long_stop_duration
         self.expected_direction = expected_direction
 
+        self.direction_confirmation_frames = max(
+            1, direction_confirmation_frames
+        )
+
+        self.direction_alert_cooldown = max(
+            0, direction_alert_cooldown
+        )
+
         self.stationary_frames = {}
+
         self.previous_directions = {}
+
+        self.candidate_directions = {}
+
+        self.last_direction_alert_frame = {}
+
         self.active_alerts = set()
 
+        self.frame_count = 0
+
         print("[INFO] Anomaly detector initialized.")
+        print("[INFO] Stable direction confirmation enabled.")
+        print(
+            f"[INFO] Direction confirmation: "
+            f"{self.direction_confirmation_frames} frames."
+        )
+        print(
+            f"[INFO] Direction alert cooldown: "
+            f"{self.direction_alert_cooldown} frames."
+        )
 
     def analyze(self, tracked_objects, zone_events=None):
 
+        self.frame_count += 1
+
         anomalies = []
+
         current_alerts = set()
 
         if zone_events is None:
@@ -39,16 +70,21 @@ class AnomalyDetector:
         for item in tracked_objects:
 
             track_id = item["id"]
-            object_name = item["object"]
+
+            object_name = item.get("object", "Unknown")
 
             current_ids.add(track_id)
 
-            speed = item.get("speed", 0)
+            speed = float(item.get("speed", 0) or 0)
+
             direction = item.get("direction", "Unknown")
+
             motion_status = item.get("motion_status", "Unknown")
+
             behavior = item.get("behavior", "Unknown")
 
             # 1. Unusual Speed Detection
+
             if speed > self.max_speed:
 
                 add_alert(
@@ -65,6 +101,7 @@ class AnomalyDetector:
                 )
 
             # 2. Wrong-Way Movement Detection
+
             if self.expected_direction in ["RIGHT", "LEFT"]:
 
                 horizontal_direction = None
@@ -94,6 +131,7 @@ class AnomalyDetector:
                     )
 
             # 3. Unusual Stopping Detection
+
             if motion_status == "Stationary" or behavior == "Stopped":
 
                 self.stationary_frames[track_id] = (
@@ -120,38 +158,107 @@ class AnomalyDetector:
                     )
 
             else:
+
                 self.stationary_frames.pop(track_id, None)
 
-            # 4. Suspicious Direction Change
-            previous_direction = self.previous_directions.get(track_id)
+            # 4. Stable Direction Change Detection
 
-            valid_directions = [
-                "Unknown",
-                "Initializing",
-                "Stationary"
-            ]
+            valid_directions = {
+                "Moving Right",
+                "Moving Left",
+                "Moving Up",
+                "Moving Down"
+            }
 
-            if (
-                previous_direction is not None
-                and direction not in valid_directions
-                and previous_direction not in valid_directions
-                and direction != previous_direction
-            ):
+            if direction in valid_directions:
 
-                anomalies.append({
-                    "id": track_id,
-                    "object": object_name,
-                    "type": "Suspicious Direction Change",
-                    "message": (
-                        f"ID {track_id} changed direction "
-                        f"from {previous_direction} to {direction}"
-                    )
-                })
+                previous_direction = self.previous_directions.get(
+                    track_id
+                )
 
-            if direction not in valid_directions:
-                self.previous_directions[track_id] = direction
+                # Establish initial direction
 
-        # 5. Restricted Zone Violation
+                if previous_direction is None:
+
+                    self.previous_directions[track_id] = direction
+
+                    self.candidate_directions.pop(track_id, None)
+
+                # Direction returned to previous state
+
+                elif direction == previous_direction:
+
+                    self.candidate_directions.pop(track_id, None)
+
+                else:
+
+                    candidate = self.candidate_directions.get(track_id)
+
+                    # Start or update candidate direction
+
+                    if (
+                        candidate is None
+                        or candidate["direction"] != direction
+                    ):
+
+                        self.candidate_directions[track_id] = {
+                            "direction": direction,
+                            "frames": 1
+                        }
+
+                    else:
+
+                        candidate["frames"] += 1
+
+                    candidate = self.candidate_directions[track_id]
+
+                    # Confirm direction change
+
+                    if (
+                        candidate["frames"]
+                        >= self.direction_confirmation_frames
+                    ):
+
+                        last_alert_frame = (
+                            self.last_direction_alert_frame.get(track_id)
+                        )
+
+                        cooldown_passed = (
+                            last_alert_frame is None
+                            or self.frame_count - last_alert_frame
+                            >= self.direction_alert_cooldown
+                        )
+
+                        # Update baseline after confirmation
+
+                        self.previous_directions[track_id] = direction
+
+                        self.candidate_directions.pop(track_id, None)
+
+                        # Report only if cooldown has passed
+
+                        if cooldown_passed:
+
+                            anomalies.append({
+                                "id": track_id,
+                                "object": object_name,
+                                "type": "Suspicious Direction Change",
+                                "message": (
+                                    f"ID {track_id} changed direction "
+                                    f"from {previous_direction} to {direction}"
+                                )
+                            })
+
+                            self.last_direction_alert_frame[track_id] = (
+                                self.frame_count
+                            )
+
+            else:
+
+                self.candidate_directions.pop(track_id, None)
+
+            # 5. Restricted Zone Violation
+
         for event in zone_events:
 
             if "Restricted Area Alert" in event:
@@ -168,7 +275,8 @@ class AnomalyDetector:
                     }
                 )
 
-        # Clean up objects that are no longer being tracked
+        # 6. Clean up objects no longer tracked
+
         for track_id in list(self.stationary_frames):
 
             if track_id not in current_ids:
@@ -179,7 +287,18 @@ class AnomalyDetector:
             if track_id not in current_ids:
                 del self.previous_directions[track_id]
 
-        # Remember currently active alerts to prevent repeated messages
+        for track_id in list(self.candidate_directions):
+
+            if track_id not in current_ids:
+                del self.candidate_directions[track_id]
+
+        for track_id in list(self.last_direction_alert_frame):
+
+            if track_id not in current_ids:
+                del self.last_direction_alert_frame[track_id]
+
+        # Update active alerts
+
         self.active_alerts = current_alerts
 
         return anomalies
